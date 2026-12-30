@@ -1,0 +1,46 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+/* FIX: class rules such as .form-status{display:grid} were overriding the hidden attribute */
+[hidden] { display: none !important; }
+main:focus { outline: none; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 var(--body); overflow-x: clip;
+  transition: background-color 0.35s, color 0.35s;
+}
+h1, h2, h3, h4, p, dl, dd, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+img, canvas, svg { max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code { font: 400 0.85em var(--mono); background: var(--bg-2); padding: 0.1em 0.4em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.story :focus-visible, .gallery :focus-visible, .contact :focus-visible, .menu :focus-visible, .is-top :focus-visible, html.menu-open .site-header :focus-visible { outline-color: var(--dark-accent); }
+
+.skip { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 0.7em 1em; font: 500 0.8rem var(--mono); transition: top 0.2s; }
+.skip:focus { top: 12px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.section { padding-block: clamp(72px, 11vw, 160px); }
+.mono { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.eyebrow { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.story .eyebrow, .gallery .eyebrow, .contact .eyebrow { color: var(--dark-accent); }
+
+/* placeholder marker: anything the studio still needs to supply */
+.ph { display: inline-block; font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15em 0.55em; border: 1px dashed currentColor; color: var(--muted); }
+.gallery .ph, .contact .ph { color: var(--on-dark-muted); }
+.sample-note { margin-top: 28px; max-width: 70ch; color: var(--muted); font-size: 0.92rem; }
+
+.sec-head { display: grid; gap: 16px; margin-bottom: clamp(24px, 4vw, 48px); }
+.sec-head h2, .studio h2, .contact h2 { font: 350 clamp(2.2rem, 5.5vw, 4.6rem)/1.02 var(--display); letter-spacing: -0.04em; font-variation-settings: "opsz" 96; max-width: 20ch; }
+.sec-rule { display: block; height: 1px; background: var(--ink); margin-top: 8px; }
+.on-dark .sec-rule { background: var(--dark-line); }
+
+.split-heading .w { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.14em; margin: 0 -0.04em -0.14em; }
+.split-heading .ch { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

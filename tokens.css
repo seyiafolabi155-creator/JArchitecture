@@ -1,0 +1,37 @@
+/* Design tokens. Palette: midnight blue, architectural white, warm off-white, soft grey, electric blue, charcoal. */
+:root {
+  --midnight: #0A1A4D; --electric: #2347FF; --white: #FBFBF9; --offwhite: #F1F0EB; --grey: #8B91A0; --charcoal: #0F1218;
+
+  color-scheme: light;
+  --bg: #FBFBF9; --bg-2: #F1F0EB; --card: #FFFFFF;
+  --ink: #0B1535; --muted: #4F5879; --line: #D6D9E3;
+  --accent: #2347FF; --on-accent: #FFFFFF;
+  --bar: rgba(251, 251, 249, 0.82);
+
+  /* cinematic sections stay dark in both themes */
+  --stage: #0A1A4D; --charcoal-sec: #0F1218;
+  --on-dark: #F3F5FF; --on-dark-muted: #AAB4DA; --dark-line: rgba(170, 185, 255, 0.24); --dark-accent: #9DB3FF;
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --gutter: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --max: 1360px; --hdr: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #080D1F; --bg-2: #0C1330; --card: #0F1838;
+    --ink: #EAEEFB; --muted: #9EA9D2; --line: #1F2C5E;
+    --accent: #7C98FF; --on-accent: #0A1230; --bar: rgba(8, 13, 31, 0.82);
+    --stage: #05080F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #080D1F; --bg-2: #0C1330; --card: #0F1838;
+  --ink: #EAEEFB; --muted: #9EA9D2; --line: #1F2C5E;
+  --accent: #7C98FF; --on-accent: #0A1230; --bar: rgba(8, 13, 31, 0.82);
+  --stage: #05080F; color-scheme: dark;
+}

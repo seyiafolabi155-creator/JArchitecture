@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" class="js">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JArchitecture</title>
+  <meta name="description"
+    content="JArchitecture is an architecture and design studio. Explore a 3D house that comes apart floor by floor, selected projects and the studio's approach to climate, light and material.">
+  <meta name="theme-color" content="#0A1A4D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JArchitecture">
+  <meta property="og:description"
+    content="Architecture shaped by light, climate and material. Explore the house in 3D.">
+  <meta name="twitter:card" content="summary">
+  <!-- Add og:image and twitter:image with an absolute URL once a real share image exists. -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A1A4D'/%3E%3Cpath d='M19 7v14a5 5 0 0 1-5 5h-3' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='7' y='7' width='5' height='5' fill='%232347FF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="house.css">
+  </script>
+
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"JArchitecture","description":"Architecture and design studio.","knowsAbout":["Architecture","Residential design","Commercial design","Climate-responsive design"]}</script>
+  <script>
+    (function () {
+      try { var t = localStorage.getItem("ja-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header id="header" class="site-header is-top">
+    <div class="hdr-in">
+      <a class="brand" href="#home" aria-label="JArchitecture, back to top">
+        <span>JArchitecture</span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a data-nav href="#projects">Projects</a></li>
+          <li><a data-nav href="#gallery">Gallery</a></li>
+          <li><a data-nav href="#studio">Studio</a></li>
+          <li><a data-nav href="#philosophy">Philosophy</a></li>
+          <li><a data-nav href="#contact">Contact</a></li>
+        </ul>
+        <span id="navInd" class="nav-ind" aria-hidden="true"></span>
+      </nav>
+      <div class="hdr-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Dark theme" aria-pressed="false"></button>
+        <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu"
+          aria-label="Menu"><span class="bars"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" class="menu" hidden>
+    <nav aria-label="Mobile">
+      <a data-nav href="#projects">Projects</a>
+      <a data-nav href="#gallery">Gallery</a>
+      <a data-nav href="#studio">Studio</a>
+      <a data-nav href="#philosophy">Philosophy</a>
+      <a data-nav href="#contact">Contact</a>
+    </nav>
+    <p class="menu-foot mono">Architecture and design studio</p>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- Scene 1 to 4: the house story -->
+    <section id="home" class="story" aria-label="JArchitecture introduction and the house in 3D">
+      <div id="track">
+        <div id="stage">
+          <canvas id="c" aria-hidden="true"></canvas>
+          <div class="vig"></div>
+          <p class="nogl" id="nogl" hidden>This 3D scroll needs WebGL, which is not available here.</p>
+          <ol id="chs" aria-label="Scenes"></ol>
+          <ol id="lv" aria-hidden="true"></ol>
+          <p id="room" class="m" aria-hidden="true"></p>
+          <div id="hud" aria-hidden="true">
+            <ol id="hs"></ol>
+            <div class="tr"><i id="pb"></i></div>
+          </div>
+          <div id="cue" class="m" aria-hidden="true">Scroll ↓</div>
+        </div>
+      </div>
+      <!--<div class="story-stage">
+        <canvas id="storyCanvas" aria-hidden="true"></canvas>
+        <canvas id="storyFallback" class="story-fallback" aria-hidden="true" hidden></canvas>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Architecture and design studio</p>
+          <h1 id="heroTitle">JArchitecture</h1>
+          <p class="lede">Architecture shaped by light, climate and material. Scroll to take a house apart and put it
+            back together.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">View projects <i aria-hidden="true">→</i></a>
+            <a class="btn btn-ghost" href="#contact">Start an enquiry</a>
+            <a class="btn btn-ghost" href="house.html">Explore house in 3D <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+
+        <ol class="chapters" aria-label="Scenes"></ol>
+        <ol id="hudLevels" class="hud-levels" aria-hidden="true"></ol>
+        <p id="hudRoom" class="hud-room mono" aria-hidden="true"></p>
+        <div class="hud-bottom" aria-hidden="true">
+          <ol id="hudScenes" class="hud-scenes"></ol>
+          <div class="hud-track"><i id="hudBar"></i></div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span class="mono">Scroll</span><i></i></div>
+      </div>-->
+    </section>
+
+    <section id="projects" class="section projects" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Selected projects</p>
+          <h2 id="projectsTitle" class="split-heading">Work drawn from the site outward</h2>
+          <i class="sec-rule" aria-hidden="true"></i>
+        </div>
+        <p class="sample-note" data-reveal><span class="ph">Sample content</span> These projects and visuals are
+          placeholders. Replace them in <code>js/content.js</code> with the studio's real projects and photography.</p>
+        <div id="projectList" class="project-list"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery" aria-labelledby="galleryTitle">
+      <div class="wrap">
+        <div class="sec-head on-dark">
+          <p class="eyebrow">Project gallery</p>
+          <h2 id="galleryTitle" class="split-heading">Walk through the projects</h2>
+          <i class="sec-rule" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div id="galleryStage" class="gallery-stage" tabindex="0" role="group" aria-roledescription="carousel"
+        aria-label="Project gallery. Use the left and right arrow keys, or the buttons, to change project.">
+        <canvas id="galleryCanvas" aria-hidden="true"></canvas>
+        <p id="galFallback" class="gal-fallback" hidden>The 3D gallery needs WebGL, which is not available here. Browse
+          the projects above instead.</p>
+      </div>
+      <div class="wrap">
+        <div class="gal-ui">
+          <div class="gal-cap" aria-live="polite"><span id="galCount" class="mono">01 / 05</span><strong
+              id="galName"></strong><span id="galCat" class="mono"></span></div>
+          <div class="gal-ctl">
+            <button id="galPrev" class="icon-btn" type="button" aria-label="Previous project">←</button>
+            <div id="galDots" class="gal-dots"></div>
+            <button id="galNext" class="icon-btn" type="button" aria-label="Next project">→</button>
+            <button id="galOpen" class="btn btn-primary" type="button">Open project <i aria-hidden="true">→</i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section studio" aria-labelledby="studioTitle">
+      <div class="wrap studio-grid">
+        <div class="studio-media">
+          <figure class="photo-ph" data-parallax-wrap>
+            <div class="photo-inner" data-parallax="5"><span class="mono">Studio photograph<br>Placeholder, 4:5</span>
+            </div>
+          </figure>
+        </div>
+        <div class="studio-text">
+          <p class="eyebrow">The studio</p>
+          <h2 id="studioTitle" class="split-heading">Buildings that explain themselves</h2>
+          <p class="intro" data-reveal><span class="ph">Studio introduction to be added</span> Who the studio is, when
+            it started and where it works.</p>
+          <blockquote class="statement" data-reveal>“A building should show where the sun comes from, where the air
+            moves and how it was made.” <cite class="mono">Sample statement, replace with the studio's own</cite>
+          </blockquote>
+          <div class="two" data-reveal>
+            <div>
+              <h3>Design philosophy</h3>
+              <p>Start with climate and site. Draw the section before the plan. Use few materials and let them show.</p>
+            </div>
+            <div>
+              <h3>Architectural vision</h3>
+              <p>Buildings that are comfortable without machines, simple to maintain and clear to use.</p>
+            </div>
+          </div>
+          <h3 class="sub" data-reveal>Core values</h3>
+          <ul class="values" data-reveal>
+            <li><b>Climate first</b><span>Sun, wind and rain decide the section before the plan is drawn.</span></li>
+            <li><b>Honest materials</b><span>Concrete, timber and glass show what they are.</span></li>
+            <li><b>Built to be repaired</b><span>Details that local builders can understand and fix.</span></li>
+            <li><b>Clear in use</b><span>Plans that people can read without a sign.</span></li>
+          </ul>
+          <h3 class="sub" data-reveal>Team</h3>
+          <ul class="team" data-reveal>
+            <li><span class="avatar" aria-hidden="true">?</span>
+              <div><b><span class="ph">Name to be added</span></b><span>Principal architect</span></div>
+            </li>
+            <li><span class="avatar" aria-hidden="true">?</span>
+              <div><b><span class="ph">Name to be added</span></b><span>Design director</span></div>
+            </li>
+            <li><span class="avatar" aria-hidden="true">?</span>
+              <div><b><span class="ph">Name to be added</span></b><span>Project architect</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="section philosophy" aria-labelledby="philTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Design philosophy</p>
+          <h2 id="philTitle" class="split-heading">Six ideas that shape every plan</h2>
+          <i class="sec-rule" aria-hidden="true"></i>
+        </div>
+        <div id="principles" class="principles"></div>
+        <h3 class="sub mat-title">Material palette</h3>
+        <ul id="materialGrid" class="material-grid"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-grid">
+        <div class="c-info">
+          <p class="eyebrow">Project enquiry</p>
+          <h2 id="contactTitle" class="split-heading">Tell us about the site</h2>
+          <p class="c-lede">Share the plot, the brief and a budget range. The studio's contact details are placeholders
+            until they are supplied.</p>
+          <dl id="contactList" class="c-list"></dl>
+        </div>
+        <form id="enquiry" class="enquiry" novalidate>
+          <div class="field">
+            <label for="fName">Full name <span class="req">required</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" aria-required="true"
+              aria-describedby="fName-err">
+            <p class="err" id="fName-err"></p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="fEmail">Email address <span class="req">required</span></label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" aria-required="true"
+                aria-describedby="fEmail-err">
+              <p class="err" id="fEmail-err"></p>
+            </div>
+
+            <div class="field">
+              <label for="fPhone">Phone number</label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="fPhone-err">
+              <p class="err" id="fPhone-err"></p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="fCategory">Project category <span class="req">required</span></label>
+              <select id="fCategory" name="category" aria-required="true" aria-describedby="fCategory-err">
+                <option value="">Choose one</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Cultural</option>
+                <option>Housing</option>
+                <option>Adaptive reuse</option>
+                <option>Interior</option>
+                <option>Other</option>
+              </select>
+              <p class="err" id="fCategory-err"></p>
+            </div>
+
+            <div class="field"><label for="fLocation">Project location</label><input id="fLocation" name="location"
+                type="text" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="fBudget">Estimated budget range</label>
+            <select id="fBudget" name="budget" aria-describedby="fBudget-hint">
+              <option>Not sure yet</option>
+              <option>Under 100k</option>
+              <option>100k to 500k</option>
+              <option>500k to 1M</option>
+              <option>1M to 5M</option>
+              <option>Over 5M</option>
+            </select>
+            <p class="hint" id="fBudget-hint">In your local currency.</p>
+          </div>
+          <div class="field"><label for="fMessage">Project description <span
+                class="req">required</span></label><textarea id="fMessage" name="message" rows="5" aria-required="true"
+              aria-describedby="fMessage-err"></textarea>
+            <p class="err" id="fMessage-err"></p>
+          </div>
+          <button id="fSubmit" class="btn btn-primary" type="submit">Send enquiry <i aria-hidden="true">→</i></button>
+          <div id="formStatus" class="form-status" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p class="mono">JArchitecture</p>
+      <p class="mono">Project visuals and drawings are generated placeholders.</p>
+      <a class="mono" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="detail-bar"><span class="brand-sm">JArchitecture</span><button id="detailClose" class="btn btn-ghost"
+        type="button">Close <span aria-hidden="true">×</span></button></div>
+    <div id="detailInner" class="detail-inner"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/building.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/philosophy.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/main.js"></script>
+  <script src="house.js"></script>
+</body>
+
+</html>
